@@ -1,0 +1,29 @@
+# to deploy the CI images from CI steps once the CI workflow is succedded
+name: CD 
+
+on:
+    workflow_calls:
+
+ 
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code Chekckout
+        uses: actions/checkout@v7
+      
+      - name: Copy Example Env to main env
+        uses: cp .env.example .env
+      
+      - name: Docker Setup [Login]
+              uses: docker/login-action@v4
+              with:
+                username: ${{ vars.DOCKERHUB_USERNAME }}
+                password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Deploy the containers with Docker Compose
+        run: |
+          docker compose pull
+          docker compose up -d 
+    
