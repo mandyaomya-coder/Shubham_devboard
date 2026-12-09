@@ -61,7 +61,8 @@ jobs:
               working-directory: backend
             
 
-    Build and push:
+    Build_push:
+       needs: [frontend,backend]
        runs-on: ubuntu-latest
        strategy:
             fail-fast: false
@@ -88,5 +89,5 @@ jobs:
 
     deploy: 
        needs: [frontend,backend]
-       uses: ./.github/workflows/test-cd.yml.yml
+       uses: ./.github/workflows/test-cd.yml
        secrets: inherit

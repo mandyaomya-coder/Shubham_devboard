@@ -17,7 +17,7 @@ jobs:
         uses: cp .env.example .env
       
       - name: Docker Setup [Login]
-              uses: docker/login-action@v4
+        uses: docker/login-action@v4
               with:
                 username: ${{ vars.DOCKERHUB_USERNAME }}
                 password: ${{ secrets.DOCKERHUB_TOKEN }}
