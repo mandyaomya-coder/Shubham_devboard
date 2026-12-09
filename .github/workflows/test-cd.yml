@@ -1,5 +1,5 @@
 # to deploy the CI images from CI steps once the CI workflow is succedded
-name: CD 
+name: CD-TEST
 
 on:
     workflow_calls:
