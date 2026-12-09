@@ -2,7 +2,7 @@
 name: CD 
 
 on:
-    workflow_calls:
+    workflow_call:
 
  
 jobs:
@@ -10,15 +10,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Code Chekckout
+      - name: Code Checkout
         uses: actions/checkout@v7
       
       - name: Copy Example Env to main env
-        uses: cp .env.example .env
+        run: cp .env.example .env
       
       - name: Docker Setup [Login]
-              uses: docker/login-action@v4
-              with:
+        uses: docker/login-action@v4
+        with:
                 username: ${{ vars.DOCKERHUB_USERNAME }}
                 password: ${{ secrets.DOCKERHUB_TOKEN }}
 
