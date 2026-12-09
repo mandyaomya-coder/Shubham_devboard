@@ -83,11 +83,11 @@ jobs:
               with:
                 context: ./${{matrix.env}}
                 push: true
-                tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
+                tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-{{matrix.env}}:latest
         
           
 
     deploy: 
-       needs: [frontend,backend]
+       needs: [frontend,backend, Build_push]
        uses: ./.github/workflows/test-cd.yml
        secrets: inherit
