@@ -4,7 +4,7 @@ name: CI-TEST
 
 on: 
     push:
-        branches: [advanced]
+        branches: [test]
 
 jobs:
     frontend:
