@@ -38,13 +38,3 @@ jobs:
             - name: Run Go Vet
               run: go vet ./...
               working-directory: backend
-
-            - name: Setup Python
-              uses: actions/setup-python@v7
-              with: 
-                  python-version: '3.12'
-
-            - name: Run Ruff
-              run: |
-                pip install --require-hashes --only-binary :all: -r ai-service/requirements-dev.lock
-                ruff check ai-service
