@@ -3,7 +3,7 @@ name: Code Quality
 on: 
    workflow_call:
 
-Jobs:
+jobs:
     sast:
         runs-on: ubuntu-latest
         steps:
