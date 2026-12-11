@@ -1,20 +1,11 @@
-# Single-stage: build and run the Go binary from the same golang image.
-# (No multi-stage yet — slimming the final image comes later in the course.)
-FROM golang:1.22-alpine
+FROM dhi.io/golang:1.26-alpine3.24-dev AS build
 
-WORKDIR /app
-
-# Download deps first for better layer caching.
-COPY go.mod go.sum ./
-RUN go mod download
-
-# Build the binary.
+WORKDIR /src
 COPY . .
-RUN CGO_ENABLED=0 go build -o devboard-backend .
+RUN go mod download \
+    && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/devboard-backend .
 
-# Run as a non-root user.
-RUN adduser -D -u 10001 app && chown -R app:app /app
-USER app
-
+FROM dhi.io/golang:1.26-alpine3.24
+COPY --from=build /out/devboard-backend /devboard-backend
 EXPOSE 8080
-ENTRYPOINT ["./devboard-backend"]
+ENTRYPOINT ["/devboard-backend"]
