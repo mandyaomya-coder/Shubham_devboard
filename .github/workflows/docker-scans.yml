@@ -12,25 +12,29 @@ jobs:
                  folder: ['backend','frontend']
        steps:
           - name: Code Checkout
-            uses: action/checkout@v7
+            uses: actions/checkout@v7
 
-          - name: ${{ matrix.folders }}  Dockerfile Lint
+          - name: ${{ matrix.folder }} Dockerfile Lint
             uses: hadolint/hadolint-action@v3.5.0
             with:
-               dockerfile: $${{ matrix.folders }}/Dockerfile
+               dockerfile: ${{ matrix.folder }}/Dockerfile
 
           - name: Docker Hardened Images [Login]
             uses: docker/login-action@v4
             with:
                registry: dhi.io
                username: ${{ vars.DOCKERHUB_USERNAME}}
-               password: ${{ secrets.DOCKERHUB_TOCKEN}}
+               password: ${{ secrets.DOCKERHUB_TOKEN}}
+
+          - name: Docker Build ${{ matrix.folder }}
+            run: docker build -t devboard-${{ matrix.folder }}:ci .
+            working-directory: ${{ matrix.folder }}
 
           - name: Run Trivy vulnerability scanner 
             uses: aquasecurity/trivy-action@v0.36.0
             continue-on-error: true 
             with:
-               image-ref: devboard-${{ matrix.folders}}:ci 
+               image-ref: devboard-${{ matrix.folder}}:ci 
                format: 'table'
                exit-code: '1'
                ignore-unfixed: true
