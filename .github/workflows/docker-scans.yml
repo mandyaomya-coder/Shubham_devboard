@@ -3,7 +3,7 @@ name: Docker Scan
 on: 
     workflow_call:
 
-job:
+jobs:
     docker-file-lint-and-scan:
        runs-on: ubuntu-latest
        strategy:
