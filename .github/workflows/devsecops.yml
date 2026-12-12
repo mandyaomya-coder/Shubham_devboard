@@ -26,3 +26,9 @@ jobs:
 
     code-test:
        uses: ./.github/workflows/code-tests.yml
+
+    docker-push:
+       uses: ./.github/workflows/docker-push.yml
+       needs: [code-quality,secret-scanning,dependency-scan,docker-scans,sonar-scan,code-test]
+       secrets: inherit
+
