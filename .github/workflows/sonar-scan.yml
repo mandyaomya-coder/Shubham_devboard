@@ -11,10 +11,15 @@ jobs:
             uses: actions/checkout@v7
             with:
                fetch-depth: 0
+          
+          - name: Check Sonar URL
+            env:
+               SONAR_HOST_URL: ${{ secrets.SONAR_URL }}
+            run: echo "URL length is ${#SONAR_HOST_URL}"
 
           - name: SonarCloud Scan
             continue-on-error: true
             uses: SonarSource/sonarqube-scan-action@v8.4.0
             env:
               SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-              SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+              SONAR_HOST_URL: ${{ secrets.SONAR_URL }}
