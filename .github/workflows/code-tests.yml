@@ -1,3 +1,9 @@
+name: Code test
+
+on:
+   workflow_call:
+
+
 jobs:
     test:
         # Github runner
