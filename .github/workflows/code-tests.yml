@@ -36,5 +36,6 @@ jobs:
 
             - name: Run Go Tests
               run: go test ./...
-              working-directory: backendd
+              working-directory: backend
+
           
