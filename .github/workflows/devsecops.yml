@@ -40,7 +40,7 @@ jobs:
       secrets: inherit
 
     dast-scan:
+      needs: [deploy]
       uses: ./.github/workflows/dast.yml
-      needs: [docker-push]
       secrets: inherit
 
