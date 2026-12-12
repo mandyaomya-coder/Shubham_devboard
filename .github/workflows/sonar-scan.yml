@@ -1,0 +1,20 @@
+name: Sonar scan 
+
+on: 
+  workflow_call
+
+job:
+   sonar-scanner:
+      runs-on: ubuntu_latest
+      steps:
+          - name: Code Checkout
+            uses: action/checkout@v7
+            with:
+               fetch-depth:0
+
+          - name: SonarCloud Scan
+            continue-on-error: true
+            uses: SonarSource/sonarqube-scan-action@v8.4.0
+            env:
+              SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+              SONAR_HOST_URL: ${{ secrets.SONAR_URL }}
